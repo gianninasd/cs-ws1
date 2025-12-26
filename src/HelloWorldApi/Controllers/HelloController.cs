@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using HelloWorldApi.Models;
 
 namespace HelloWorldApi.Controllers;
 
@@ -9,6 +10,7 @@ public class HelloController : ControllerBase
     [HttpGet]
     public IActionResult Get()
     {
-        return Ok(new { message = "Hello World" });
+        var person = new Person { Username = "John Doe", Age = 30 };
+        return Ok(person);
     }
 }
